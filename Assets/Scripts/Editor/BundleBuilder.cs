@@ -27,6 +27,14 @@ public class BundleBuilder
         //settings.OverridePlayerVersion = ""; // empty string uses DateTime instead of version
         settings.OverridePlayerVersion = "1";
 
+        // JSON catalog format is required so the game loader can read catalog_1.json across both 2022 and 6.3 builds
+        settings.EnableJsonCatalog = true;
+
+        // Stripping the unity version from the bundle header allows bundles to be loaded across unity versions without header rejection
+        var stripUnityVersionProp = typeof(AddressableAssetSettings).GetProperty("StripUnityVersionFromBundleBuild", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+        if (stripUnityVersionProp != null)
+            stripUnityVersionProp.SetValue(settings, true);
+
         DeleteAllGroups(settings);
 
         // Add a new group

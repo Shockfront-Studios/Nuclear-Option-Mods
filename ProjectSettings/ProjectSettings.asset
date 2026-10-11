@@ -661,6 +661,8 @@ PlayerSettings:
     iPhone: 1
     tvOS: 1
   incrementalIl2cppBuild: {}
+  scriptingDefineSymbols:
+    Standalone: ENABLE_JSON_CATALOG
   suppressCommonWarnings: 1
   allowUnsafeCode: 0
   useDeterministicCompilation: 1
