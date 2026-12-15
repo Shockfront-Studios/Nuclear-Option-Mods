@@ -2,7 +2,7 @@
 
 ## Setup
 - Install Unity Hub: https://unity.com/download
-- Install Unity 2022.3.6f1 
+- Install Unity 6000.3.28f1 (Unity 6.3 LTS)
     - can be found here https://unity.com/releases/editor/archive
 - Download Project
     - click ‘Code’ > ‘Download ZIP’.
