@@ -52,7 +52,9 @@ public class LiveryBuilder : ModBuilder<LiveryData, LiveryMetaData>
         "EW-25 Medusa",
         "SFB-81 Darkreach",
         "Alkyon AB-4",
-        "VT-7 Vagrant"
+        "VT-7 Vagrant",
+        "C-75 Mercator",
+        "Q-4D Hammerhead"
     //"???", dont show ufo
     )]
     public string Aircraft;
