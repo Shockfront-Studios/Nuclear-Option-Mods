@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
+using UnityEditor.AddressableAssets.Build;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.AddressableAssets.Settings.GroupSchemas;
 using UnityEngine;
@@ -34,6 +35,11 @@ public class BundleBuilder
         var stripUnityVersionProp = typeof(AddressableAssetSettings).GetProperty("StripUnityVersionFromBundleBuild", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
         if (stripUnityVersionProp != null)
             stripUnityVersionProp.SetValue(settings, true);
+
+        // Addressables 2.x has no Disabled option, empty custom name stops the separate monoscripts bundle
+        // game upload requires exactly 1 bundle, and every skin would share the same monoscripts bundle name
+        settings.MonoScriptBundleNaming = MonoScriptBundleNaming.Custom;
+        settings.MonoScriptBundleCustomNaming = "";
 
         DeleteAllGroups(settings);
 
